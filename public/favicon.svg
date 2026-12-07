@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- blue-grey spandrel tile -->
+  <rect width="64" height="64" rx="12" fill="#7d8f8c"/>
+  <!-- arch molding -->
+  <path d="M10 64V31C10 20 22 14 32 3C42 14 54 20 54 31V64Z" fill="#e6d7b5"/>
+  <!-- view through the arch -->
+  <path d="M15 64V32C15 23 25 18 32 9C39 18 49 23 49 32V64Z" fill="#f6eedb"/>
+  <!-- curtains drawn back into the hourglass drape -->
+  <path d="M15 64V32C15 23 25 18 31 10C30 24 22 34 24 46C25 54 22 60 20 64Z" fill="#fbf6ea" stroke="#c9b48a" stroke-width="1.2"/>
+  <path d="M49 64V32C49 23 39 18 33 10C34 24 42 34 40 46C39 54 42 60 44 64Z" fill="#fbf6ea" stroke="#c9b48a" stroke-width="1.2"/>
+  <!-- gold finial -->
+  <circle cx="32" cy="5.5" r="2.4" fill="#c9a85a"/>
+</svg>

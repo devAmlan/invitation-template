@@ -1,0 +1,114 @@
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #e8dfcb; }
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+
+}
+
+/* One arch fills the screen height. To make it wider, the pillars (130px each side of the
+   1080px source) keep their shape and only the middle stretches, via border-image.
+   Source images are 1080x2340 with 210px black bars top and bottom, which the slice drops.
+   --ratio is width/height: 9/16 = the natural, unstretched arch centred on the page. */
+.stage {
+  --ink: #3f3a33;
+  --sage: #6b7554;
+  --cream: #f3ead7;
+  --ratio: calc(9 / 16);
+  --edge: calc(100svh * 130 / 1920);
+  position: sticky; top: 0;
+  height: 100svh;
+  width: min(100%, 100svh * var(--ratio));
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--cream);
+  user-select: none;
+  color: var(--ink);
+}
+
+.art { position: absolute; inset: 0; border: 0 solid; border-image-width: 0 var(--edge); border-image-slice: 210 130 fill; }
+.bg { transform: scale(var(--zoom, 1)); }
+.skyview { border-image-source: url(/assets/image03.jpeg); }
+.tajview { border-image-source: url(/assets/image02.jpeg); }
+
+/* closed curtains: each half is 48 strips of image01 (see Curtain in main.tsx). Fold stripes and
+   the shadow live in the same strips, so they bunch up with the fabric; --sh fades them in. */
+.half { --sh: 0; --bx: 0%; position: absolute; top: 0; bottom: 0; width: 50%; z-index: 4; pointer-events: none; }
+.half.l { left: 0; }
+.half.r { right: 0; --bx: 100%; }
+.row {
+  position: absolute; left: 0; right: 0; height: calc(100% / 48 + 1px);
+  transform-origin: left;
+  background-image:
+    repeating-linear-gradient(90deg, rgb(90 70 40 / calc(var(--sh) * .14)) 0 1.4%, rgb(255 250 235 / calc(var(--sh) * .16)) 2.8%, rgb(90 70 40 / calc(var(--sh) * .14)) 4.2%),
+    linear-gradient(to right, transparent 40%, rgb(70 55 35 / calc(var(--sh) * .4))),
+    url(/assets/image01.jpeg);
+  background-size: auto, auto, 200% calc(100svh * 2340 / 1920);
+  background-position: 0 0, 0 0, var(--bx) calc(var(--i) * -100svh / 48 - 100svh * 210 / 1920);
+  background-repeat: repeat, no-repeat, no-repeat;
+}
+.half.r .row {
+  transform-origin: right;
+  background-image:
+    repeating-linear-gradient(90deg, rgb(90 70 40 / calc(var(--sh) * .14)) 0 1.4%, rgb(255 250 235 / calc(var(--sh) * .16)) 2.8%, rgb(90 70 40 / calc(var(--sh) * .14)) 4.2%),
+    linear-gradient(to left, transparent 40%, rgb(70 55 35 / calc(var(--sh) * .4))),
+    url(/assets/image01.jpeg);
+}
+/* frame.png = the arch with a transparent opening (810x1440, edges 98px) */
+.art.frame { z-index: 4; border-image-source: url(/assets/frame.png); border-image-slice: 0 98 fill; pointer-events: none; }
+
+/* the centre of the arch; cqw below = 1% of a natural-width arch */
+.panel {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: min(100%, 100svh * 9 / 16);
+  translate: -50%; container-type: inline-size; pointer-events: none;
+}
+.copies { z-index: 3; }
+.hintbox { z-index: 5; }
+
+/* text inside the arch */
+.copy {
+  position: absolute; z-index: 3;
+  left: 15%; right: 15%; top: 18%; bottom: 30%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.8cqw; text-align: center;
+  text-shadow: 0 0 12px rgba(243, 234, 215, .9);
+}
+.lines { display: contents; }
+.copy.taj { top: 10%; bottom: 56%; }
+
+.small { font-size: 4.3cqw; line-height: 1.3; font-weight: 500; }
+.it { font-style: italic; }
+.weds { letter-spacing: .3em; margin: 4cqw 0; color: var(--sage); }
+/* the couple card has the most lines: let it use the empty sky lower in the arch */
+.copy:has(.weds) { bottom: 18%; gap: 3.2cqw; }
+.ar { font-family: 'Amiri', serif; font-size: 8cqw; line-height: 1.5; color: var(--sage); }
+.name, .ev { font-family: 'Pinyon Script', cursive; font-size: 9.5cqw; line-height: 1.15; white-space: nowrap; }
+.mono { font-family: 'Pinyon Script', cursive; font-size: 30cqw; line-height: 1; color: var(--sage); text-shadow: 0 0 14px rgba(243, 234, 215, .9); }
+.head { font-size: 5.4cqw; font-weight: 600; letter-spacing: .1em; line-height: 1.25; }
+.date { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 5.2cqw; line-height: 1.25; }
+.mono + .date { font-size: 4.4cqw; font-weight: 600; letter-spacing: .2em; color: var(--sage); }
+.rule { width: 26cqw; height: 1px; background: var(--sage); opacity: .6; margin: .8cqw 0; }
+
+.hint {
+  position: absolute; z-index: 5; left: 0; right: 0; bottom: calc(6cqw + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center;
+  font-size: 4.4cqw; font-weight: 600; letter-spacing: .12em;
+  text-shadow: 0 0 10px var(--cream); pointer-events: none;
+}
+.hint span { font-size: 7cqw; line-height: .6; animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(1.5cqw); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hint span { animation: none; }
+}
+
+/* phones held sideways: the portrait card would be too small to read */
+.rotate { display: none; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .rotate {
+    position: fixed; inset: 0; z-index: 10;
+    display: grid; place-content: center; gap: .4rem; text-align: center;
+    background: var(--cream, #f3ead7); color: #3f3a33;
+    font: 600 1.25rem 'Cormorant Garamond', Georgia, serif; letter-spacing: .08em;
+  }
+  .rotate span { font-family: 'Pinyon Script', cursive; font-size: 2.4rem; color: #6b7554; letter-spacing: 0; }
+}
